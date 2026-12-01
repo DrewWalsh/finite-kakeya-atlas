@@ -47,6 +47,8 @@ In every odd field of order at least seven, the parabola switch constructs a set
 
 [The 132-point question](elation-128.md) follows four exceptional low-coverage sizes to the open existence problem for a type-four KM-arc at order 128. It includes separate, directly checkable certificates for the elation case.
 
+The [quadratic-polynomial census](quadratic-128.md) excludes the associated polynomials suggested in Remark 26 of Vandendriessche’s paper for 132 points. It gives [ten non-elation configurations on nine lines](ten-pencils.md), with explicit coordinates and trace extensions. The [five-direction theorem](five-secants.md) classifies all arcs of type one quarter of the field order over binary fields of prime degree at least five. The order-128 catalogue contains 21 such classes.
+
 ## Read a witness
 
 For an array `b`, draw the vertical line `x = b[0]`. For each field element `m`, draw `y = mx + b[m+1]`. At prime order, perform arithmetic modulo the prime. At orders four and eight, the bits of a number give coefficients in the polynomial basis, with defining polynomials $t^2+t+1$ and $t^3+t^2+1$. At order nine write a number as $a+3b$, representing $a+bt$ with $t^2=-1$ over the field of three elements.
