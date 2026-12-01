@@ -4,6 +4,8 @@
 
 This extends the [prime-degree argument](five-secants.md) to every binary field of admissible order. The new steps are exclusion of cubic fiber indicators, a common root shared by any three fibers, and descent to a conic when the five directions form a subline of order four. Existence was known. For directions \(\infty,0,1,u,v\), set \(\beta=v+1\), \(\gamma=u\), and \(\alpha=(v/u+1)/\beta\). These satisfy the conditions of the published construction and give exactly the prescribed directions. The earlier classification covered translation and elation arcs, and there were complete small-order censuses. [Construction, Theorem 4.6](https://arxiv.org/pdf/1512.04818#page=17) · [Elation classification](https://doi.org/10.1007/s00493-018-3806-1) · [Small-order results 19 and 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i1p51/pdf/#page=6)
 
+Vandendriessche also announced a full order-64 classification in a 2018 seminar. The abstract gives its scope without listing the individual counts. The eleven-class calculation here is an independent check at that order. [2018 Rényi Institute seminar](https://www.renyi.hu/esemenyek/szeminarium/peter-vandendriessche-classification-hyperovals-and-km-arcs-small-projective)
+
 ## A cubic obstruction on three field coordinates
 
 Let \(G=\mathbb F_{2^d}\), \(d\ge2\), \(c\ne0\). On \(G^3\), every Boolean function
