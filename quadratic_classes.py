@@ -73,70 +73,87 @@ def direction_key(directions):
     return tuple(sorted(counts.items()))
 
 
+@lru_cache(maxsize=16)
+def conjugates(field):
+    values = [tuple(range(field.q))]
+    for _ in range(1, field.q.bit_length() - 1):
+        values.append(tuple(field.mul[x][x] for x in values[-1]))
+    return values
+
+
 @lru_cache(maxsize=256)
-def direction_maps(source, target):
-    """Map the fixed triple infinity, zero, a to each ordered target triple."""
-    a = next(z for z in source if z not in (0, Q))
+def direction_maps(source, target, field=FIELD):
+    """Map infinity, zero and one other source direction to an ordered target triple."""
+    q, mul, inv = field.q, field.mul, field.inv
+    a = next(z for z in source if z not in (0, q))
     target_set = set(target)
     maps = []
-    for h in range(7):
-        t = power(a, 1 << h)
-        vectors = [(0, 1) if d == Q else (1, power(d, 1 << h)) for d in source]
+
+    def bracket(u, v):
+        return int(u != v) if q in (u, v) else u ^ v
+
+    for h, conjugate in enumerate(conjugates(field)):
+        t = conjugate[a]
+        vectors = [(0, 1) if d == q else (1, conjugate[d]) for d in source]
         for u, v, w in permutations(target, 3):
-            k = divide(determinant(v, w), MUL[t][determinant(u, w)])
-            x0, y0 = (0, 1) if v == Q else (1, v)
-            x1, y1 = (0, k) if u == Q else (k, MUL[k][u])
+            k = mul[bracket(v, w)][inv[mul[t][bracket(u, w)]]]
+            x0, y0 = (0, 1) if v == q else (1, v)
+            x1, y1 = (0, k) if u == q else (k, mul[k][u])
             action = []
             for sx, sy in vectors:
-                x, y = MUL[sx][x0] ^ MUL[sy][x1], MUL[sx][y0] ^ MUL[sy][y1]
-                d = divide(y, x) if x else Q
+                x, y = mul[sx][x0] ^ mul[sy][x1], mul[sx][y0] ^ mul[sy][y1]
+                d = mul[y][inv[x]] if x else q
                 if d not in target_set:
                     break
-                action.append((d, INV[x or y]))
+                action.append((d, inv[x or y]))
             else:
                 maps.append((h, tuple(action)))
     return maps
-
 
 def shifts(source, target):
     first = source[0]
     return {first ^ b for b in target if all(x ^ first ^ b in target for x in source)}
 
 
-def equivalences(source, target, count=False):
-    """Count all maps fixing the nucleus, or stop at the first equivalence."""
+def equivalences(source, target, count=False, *, field=FIELD, linear=False):
+    """Count maps fixing the nucleus, or stop at the first equivalence."""
+    q, mul, inv = field.q, field.mul, field.inv
     keys = tuple(sorted(source))
     targets = {d: set(v) for d, v in target.items()}
     differences = {d: {x ^ y for x, y in combinations(v, 2)} for d, v in target.items()}
     total = 0
-    for h, action in direction_maps(keys, tuple(sorted(target))):
-        rows = {dest: tuple(MUL[scale][power(z, 1 << h)] for z in source[d])
+    for h, action in direction_maps(keys, tuple(sorted(target)), field):
+        if linear and h:
+            continue
+        conjugate = conjugates(field)[h]
+        rows = {dest: tuple(mul[scale][conjugate[z]] for z in source[d])
                 for d, (dest, scale) in zip(keys, action)}
         diff = rows[0][0] ^ rows[0][1]
-        for c in (divide(v, diff) for v in differences[0]):
+        for c in (mul[v][inv[diff]] for v in differences[0]):
             legal = {}
             for d, row in rows.items():
-                if MUL[c][row[0] ^ row[1]] not in differences[d]:
+                if mul[c][row[0] ^ row[1]] not in differences[d]:
                     break
-                legal[d] = shifts([MUL[c][z] for z in row], targets[d])
+                legal[d] = shifts([mul[c][z] for z in row], targets[d])
                 if not legal[d]:
                     break
             else:
-                other = sorted((d for d in legal if d not in (0, Q)), key=lambda d: len(legal[d]))
+                other = sorted((d for d in legal if d not in (0, q)), key=lambda d: len(legal[d]))
                 for ell in legal[0]:
-                    for m in legal[Q]:
-                        if all(ell ^ MUL[m][d] in legal[d] for d in other):
+                    for m in legal[q]:
+                        if all(ell ^ mul[m][d] in legal[d] for d in other):
                             if not count:
                                 return 1
                             total += 1
     return total
 
 
-def elation_orders(rows):
+def elation_orders(rows, *, field=FIELD):
     stabilizers = {d: shifts(v, set(v)) for d, v in rows.items()}
-    return [sum(all(MUL[c][determinant(a, d)] in addition for d, addition in stabilizers.items())
-                for c in range(Q)) for a in range(Q + 1)]
-
+    def bracket(a, d):
+        return int(a != d) if field.q in (a, d) else a ^ d
+    return [sum(all(field.mul[c][bracket(a, d)] in addition for d, addition in stabilizers.items())
+                for c in range(field.q)) for a in range(field.q + 1)]
 
 def polynomial(f):
     answer = []
