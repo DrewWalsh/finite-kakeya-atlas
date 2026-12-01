@@ -69,6 +69,8 @@ A second counter fixes a set of directions and groups its partial intercept arra
 
 The Python verifier rebuilds every representative from its coordinates and checks four aggregate sums. For each $j=0,1,2,3$ it independently counts a line choice together with $j$ of its covered points. For two prescribed points the number of line choices avoiding both is $(q-1)(q-2)^q$. For three collinear points it is $(q-1)(q-3)^q$. For a noncollinear triple it is $(q-2)^3(q-3)^{q-2}$. Inclusion-exclusion gives the four required moments of the histogram. At order two every three-point set is noncollinear.
 
+The [all-order elation classification](elation-classification.md) gives all five nontrivial type-four classes, at orders 8, 16, 32 and 64. A single polynomial certificate and two finite exceptions exclude every larger order. [Coordinates](results/elation-small-classes.json) · [Independent proof check](verify_elation_classification.py)
+
 ## Reproduce
 
 Use Python 3.10 or newer and PowerShell 7 with a recent .NET runtime. No external packages are required. From this folder, the following commands check the saved data and recreate the order-thirteen census. On Windows use the Python executable available in your environment.
