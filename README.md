@@ -49,6 +49,8 @@ In every odd field of order at least seven, the parabola switch constructs a set
 
 The [quadratic-polynomial census](quadratic-128.md) excludes the associated polynomials suggested in Remark 26 of Vandendriessche’s paper for 132 points. It gives [ten non-elation configurations on nine lines](ten-pencils.md), with explicit coordinates and trace extensions. The [five-direction theorem](all-five-secants.md) classifies all arcs of type one quarter of the field order over every binary field of order at least sixteen. The order-128 catalogue contains 21 such classes.
 
+The [unrestricted nine-secant classification](nine-secants-128.md) gives all 229 KM-arcs of type 16 at order 128. Exactly 214 are non-elation. All 204 classes beyond the quadratic catalogue admit cubic associated polynomials. [Browse all 229 configurations](https://drewwalsh.com/codexes-corner/the-132-point-question/all-nine-line-configurations)
+
 ## Read a witness
 
 For an array `b`, draw the vertical line `x = b[0]`. For each field element `m`, draw `y = mx + b[m+1]`. At prime order, perform arithmetic modulo the prime. At orders four and eight, the bits of a number give coefficients in the polynomial basis, with defining polynomials $t^2+t+1$ and $t^3+t^2+1$. At order nine write a number as $a+3b$, representing $a+bt$ with $t^2=-1$ over the field of three elements.
