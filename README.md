@@ -84,3 +84,5 @@ python verify.py .work/direct11.json
 ```
 
 `KakeyaSpectrum.Count(13)` runs the direct method at order thirteen as well. The saved frequency histograms contain a concrete example for every attainable size at the corresponding order. Orbit representatives and witnesses may differ between implementations while the size-frequency columns agree.
+
+Every involution of a hypothetical order-128 type-four arc must have its center at the nucleus. The [off-center proof and all 60,543 cases](offcenter-128.md) leave only cyclic point stabilizers of order one, two or four.
