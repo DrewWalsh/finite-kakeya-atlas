@@ -73,11 +73,10 @@ def verify_templates():
             assert actual==int(loss), (p,loss)
 
 
-def witnesses(q):
+def vectors(f,p):
+    q = f.q
     if q < 49:
         raise ValueError('The uniform six-line interval starts at order 49')
-    f = Field(q)
-    p = next(d for d in range(2,q+1) if q%d == 0)
     t = p if q>p else 0
     seeds = templates(f,p,t)
     if q==49:
@@ -106,8 +105,14 @@ def witnesses(q):
             seeds[12] = realize(f,'450620613124350',[1,a,b,c],p)
     elif p==5:
         seeds[13] = realize(f,'423631635544234',[1,2,4],p)
+    return seeds
+
+
+def witnesses(q):
+    f = Field(q)
+    p = next(d for d in range(2,q+1) if q%d == 0)
     result = {}
-    for d,vs in seeds.items():
+    for d,vs in vectors(f,p).items():
         bs, losses = intercepts(f,vs)
         size = q*q-6*q+36-d
         assert sum(losses)==d and len(f.union(bs))==size, (q,d)

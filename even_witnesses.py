@@ -23,8 +23,8 @@ def power(f, v, n):
     return result
 
 
-def km_directions(f):
-    """Dualize the published coordinates with a chosen member as infinity."""
+def km_graph(f):
+    """Return the affine graph and its four points (c,1,0) at infinity."""
     q = f.q
     if q == 32:
         assert power(f,2,5) ^ power(f,2,2) == 1
@@ -43,6 +43,13 @@ def km_directions(f):
               for x,y in combinations(range(q),2) if values[x]!=values[y]}
     w = sorted(set(range(q))-ratios)
     assert len(w)==4
+    return values, w
+
+
+def km_directions(f):
+    """Dualize the published coordinates with a chosen member as infinity."""
+    q = f.q
+    values, w = km_graph(f)
     points = [(c,v,1) for c,v in enumerate(values)] + [(i,1,0) for i in w]
     directions = [[] for _ in range(q+1)]
     for a,b,c in points:

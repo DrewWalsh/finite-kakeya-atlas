@@ -29,15 +29,25 @@ def atlas(out):
         json.dumps(contents, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 
 
-def five_rays(out):
-    from five_witnesses import vectors, intercepts
+def rays(out, count):
+    from five_witnesses import intercepts
+    if count == 5:
+        from five_witnesses import vectors
+        fields = ((37,37),(41,41),(49,7),(64,2),(81,3),(125,5),(128,2),(243,3))
+        filename = 'five-ray-witnesses.json'
+    elif count == 6:
+        from six_witnesses import vectors
+        fields = ((49,7),(53,53),(64,2),(81,3),(125,5),(128,2),(243,3),(729,3))
+        filename = 'six-ray-witnesses.json'
+    else:
+        raise ValueError('Expected five or six rays')
     records = []
-    for q, p in ((37,37),(41,41),(49,7),(64,2),(81,3),(125,5),(128,2),(243,3)):
+    for q, p in fields:
         f = Field(q)
         examples = []
         for d, vs in sorted(vectors(f,p).items()):
             bs, losses = intercepts(f,vs)
-            size = q*q-5*q+25-d
+            size = q*q-count*q+count*count-d
             assert len(f.union(bs)) == size
             rays = []
             for i,(x,y) in enumerate(vs):
@@ -50,7 +60,30 @@ def five_rays(out):
                 rays.append(arrivals)
             examples.append(dict(loss=d,size=size,rays=rays,intercepts=bs))
         records.append(dict(order=q,characteristic=p,examples=examples))
-    (out / 'five-ray-witnesses.json').write_text(
+    (out / filename).write_text(
+        json.dumps(records,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+
+
+def arc_examples(out):
+    from collections import Counter
+    from even_witnesses import km_graph
+    records = []
+    for q, modulus in ((32,37),(64,97)):
+        f = Field(q)
+        assert f.mul[2][q//2] == modulus ^ q
+        values, infinity = km_graph(f)
+        # Plot (a,z)=(f(t),t). The four exceptional slopes are z/a at infinity.
+        counts = Counter({4: 1})
+        vertical = Counter(values)
+        counts.update(vertical.get(b,0) for b in range(q))
+        for m in range(q):
+            hits = Counter(t^f.mul[m][a] for t,a in enumerate(values))
+            counts.update(hits.get(b,0)+int(m in infinity) for b in range(q))
+        assert set(counts)=={0,2,4} and counts[4]==q//4+1
+        assert sum(counts.values())==q*q+q+1
+        records.append(dict(order=q, modulus=modulus, xByY=values,
+                            infinitySlopes=infinity, intersections=dict(sorted(counts.items()))))
+    (out / 'arc-examples.json').write_text(
         json.dumps(records,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
 
 
@@ -99,6 +132,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     atlas(args.output)
-    five_rays(args.output)
+    rays(args.output,5)
+    rays(args.output,6)
+    arc_examples(args.output)
     if args.plate:
         plate(args.output)

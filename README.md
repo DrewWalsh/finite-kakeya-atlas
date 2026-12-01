@@ -16,7 +16,7 @@ Choose one line of each direction in a finite affine plane. How many points can 
 | 11 | 71, 74–93, 95–97, 103, 111, 121 |
 | 13 | 97, 101–133, 137–139, 147, 157, 169 |
 
-Dover and Mellinger determined the possible sizes through order nine. Kyureghyan, Li and Pott subsequently listed thirteen constructed sizes for each of orders eleven and thirteen. The exhaustive counts here give 27 and 40 respectively. For order eleven there are 3,138,428,376,721 line choices. For order thirteen there are 3,937,376,385,699,289. Each choice contributes once even if another choice covers the same points. The data give the full frequency distribution. [Dover and Mellinger](https://doi.org/10.1515/advgeom-2015-0013) · [Kyureghyan, Li and Pott, Table 5.1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22)
+Dover and Mellinger determined the possible sizes through order nine. Kyureghyan, Li and Pott subsequently listed thirteen constructed sizes for each of orders eleven and thirteen. The exhaustive counts here give 27 and 40 respectively. For order eleven there are 3,138,428,376,721 line choices. For order thirteen there are 3,937,376,385,699,289. Each choice contributes once even if another choice covers the same points. Two independent counters agree at every size at both orders, including all forty frequencies at thirteen. [Dover and Mellinger](https://doi.org/10.1515/advgeom-2015-0013) · [Kyureghyan, Li and Pott, Table 5.1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22)
 
 [Eleven starred sizes](starred.md) gives two constructions answering the fourth question at the end of the latter paper. [Four lines away](four-lines.md) gives a characteristic-three distinction near the upper end of the spectrum.
 
@@ -44,6 +44,8 @@ The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, 101 at 
 The split at eleven is visible in the coordinates. Two classes come from shifting the slope-one line of the standard arrangement by 6 or 7. The remaining class has intercepts `0,0,0,1,3,5,2,10,8,7,9,3`. The orbit of each has 1,597,200 presentations. At thirteen, offsets 1, 4 and 10 suffice, each with 4,429,152 presentations. The sum of the disjoint orbit sizes agrees with the corresponding row of the exhaustive census. The verifier also scans every affine line for alternative presentations. [Representatives and orbit sizes](results/switch-orbits.json) · [Classification program](switch_orbits.py)
 
 In every odd field of order at least seven, the parabola switch constructs a set exactly $(q-5)/2$ points above the minimum. The next-size equality holds through order nineteen. Whether it holds at every larger odd order remains open. [The construction](starred.md#one-line-of-a-parabola) · [The odd-order classification question](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11)
+
+[The 132-point question](elation-128.md) follows four exceptional low-coverage sizes to the open existence problem for a type-four KM-arc at order 128. It includes separate, directly checkable certificates for the elation case.
 
 ## Read a witness
 
