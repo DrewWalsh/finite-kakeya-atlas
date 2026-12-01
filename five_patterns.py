@@ -1,6 +1,7 @@
 """Reduce five moved lines to partitions of their four landing points on each ray."""
 from collections import Counter
 from itertools import combinations, permutations
+from math import isqrt
 
 VERTICES = tuple(range(5))
 PAIRS = tuple(combinations(VERTICES, 2))
@@ -68,14 +69,24 @@ def patterns(loss_floor=7):
     return representatives
 
 
+def vertices_for(colors):
+    n = (1+isqrt(1+8*len(colors)))//2
+    if n*(n-1)//2 != len(colors):
+        raise ValueError("One label per unordered pair is required")
+    return tuple(range(n))
+
+
 def system(colors, binary):
     """Identify signed minor variables, retain required inequalities and five Pfaffians."""
-    adjacent = [[] for _ in PAIRS]
+    vertices = vertices_for(colors)
+    pairs = tuple(combinations(vertices,2))
+    index = {edge:i for i,edge in enumerate(pairs)}
+    adjacent = [[] for _ in pairs]
 
     def atom(i, j):
-        return (INDEX[i, j], 1) if i < j else (INDEX[j, i], -1)
+        return (index[i, j], 1) if i < j else (index[j, i], -1)
 
-    for (i, j), ray in zip(PAIRS, colors):
+    for (i, j), ray in zip(pairs, colors):
         if ray < 0:
             continue
         a, x = atom(ray, i)
@@ -84,9 +95,9 @@ def system(colors, binary):
         adjacent[a].append((b, relation))
         adjacent[b].append((a, relation))
 
-    labels = [None] * len(PAIRS)
+    labels = [None] * len(pairs)
     count = 0
-    for edge in range(len(PAIRS)):
+    for edge in range(len(pairs)):
         if labels[edge] is not None:
             continue
         labels[edge] = (count, 1)
@@ -103,8 +114,8 @@ def system(colors, binary):
         count += 1
 
     distinct = set()
-    for (i, j), ray in zip(PAIRS, colors):
-        for other in VERTICES:
+    for (i, j), ray in zip(pairs, colors):
+        for other in vertices:
             if other in (i, j, ray):
                 continue
             a, x = atom(other, i)
@@ -118,25 +129,27 @@ def system(colors, binary):
                 distinct.add((min(u, v), max(u, v), sign))
 
     pfaffians = []
-    for a, b, c, d in combinations(VERTICES, 4):
+    for a, b, c, d in combinations(vertices, 4):
         terms = Counter()
         for i, j, h, l, sign in ((a,b,c,d,1), (a,c,b,d,-1), (a,d,b,c,1)):
-            u, us = labels[INDEX[i, j]]
-            v, vs = labels[INDEX[h, l]]
+            u, us = labels[index[i, j]]
+            v, vs = labels[index[h, l]]
             terms[tuple(sorted((u, v)))] += us * vs * sign
         pfaffians.append(dict(terms))
     return count, labels, sorted(distinct), pfaffians
 
 
 def loss(colors):
+    vertices = vertices_for(colors)
+    pairs = tuple(combinations(vertices,2))
     total = 0
-    for ray in VERTICES:
-        nodes = {i: {i} for i in VERTICES if i != ray}
-        for (i, j), color in zip(PAIRS, colors):
+    for ray in vertices:
+        nodes = {i: {i} for i in vertices if i != ray}
+        for (i, j), color in zip(pairs, colors):
             if color == ray:
                 nodes[i].add(j)
                 nodes[j].add(i)
-        total += 4 - len({frozenset(block) for block in nodes.values()})
+        total += len(vertices)-1 - len({frozenset(block) for block in nodes.values()})
     return total
 
 

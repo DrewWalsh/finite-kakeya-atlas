@@ -1,6 +1,7 @@
 """Construct every member of the five-line band over a specified field of order >= 36."""
 from constructions import Field
-from five_patterns import PAIRS, system
+from itertools import combinations
+from five_patterns import system, vertices_for
 
 
 def small_losses(field, p):
@@ -49,11 +50,13 @@ def realize(field, pattern, ratios, p):
     colors = [int(c)-1 for c in pattern]
     count, labels, _, _ = system(colors, p == 2)
     assert count == len(ratios)
+    vertices = vertices_for(colors)
+    pairs = combinations(vertices,2)
     minor = {pair: (ratios[u] if sign == 1 else field.neg[ratios[u]])
-             for pair,(u,sign) in zip(PAIRS, labels)}
+             for pair,(u,sign) in zip(pairs, labels)}
     first = minor[0,1]
     return [(1,0),(0,first)] + [(field.mul[field.neg[minor[1,i]]][field.inv[first]],minor[0,i])
-                                 for i in (2,3,4)]
+                                 for i in vertices[2:]]
 
 
 def vectors(field, p):

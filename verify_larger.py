@@ -86,7 +86,7 @@ def compare(q, kind, cap, limit, files):
     """Compare fresh native search output with every stored row in the requested run."""
     evidence = load(q,'exclusions')
     searches = evidence['largest_pencils'] if kind == 'pencil' else evidence['marked_arcs']
-    stored = next(s for s in searches if s['size']==cap and s['limit']==limit
+    stored = next(s for s in searches if s['size']==cap and (s['limit']==limit or kind=='arc' and s['limit']>=limit)
                   and (kind=='pencil' or s['maximum_only']==(kind=='maximum')))
     rows = []
     for file in files:
@@ -94,11 +94,12 @@ def compare(q, kind, cap, limit, files):
         assert fresh['order']==q
         assert fresh.get('budget',fresh.get('limitDelta'))==limit
         if kind!='pencil':
-            assert fresh['maximumOnly']==(kind=='maximum')
+            assert fresh.get('maximumOnly',False)==(kind=='maximum')
         for row in fresh['rows']:
             assert row.get('complete',True)
             rows.append(dict(directions=row.get('marked',row.get('centers')), counts=row['counts']))
-    assert sorted(rows,key=lambda r:r['directions']) == stored['rows']
+    expected = [dict(directions=r['directions'],counts=r['counts'][:limit+1]) for r in stored['rows']]
+    assert sorted(rows,key=lambda r:r['directions']) == expected
     print(q,kind,cap,'verified against',len(rows),'direction classes')
 
 

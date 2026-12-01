@@ -156,7 +156,7 @@ def prime_factors(numbers):
 
 
 def describe(poly):
-    names = 'zABCDE'
+    names = 'zABCDEFGHIJKLMNOPQRSTUVWXYZ'
     pieces = []
     for monomial, coefficient in sorted(poly.items(), reverse=True):
         factors = [name if power == 1 else f'{name}^{power}'

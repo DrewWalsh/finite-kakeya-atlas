@@ -22,9 +22,11 @@ Dover and Mellinger determined the possible sizes through order nine. Kyureghyan
 
 ## Beyond order thirteen
 
-The [larger-plane atlas](larger-planes.md) gives affirmative coordinates and exclusion certificates for orders 16, 17 and 19. Order sixteen is complete with 65 sizes. Order nineteen has minimum 199 and next size 206. At seventeen the spectrum is complete with 74 sizes. The minimum is 161, followed by 167 in exactly four affine classes. [Data and certificates](results) · [Reader for the larger orders](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/the-gap-after-199)
+The [larger-plane atlas](larger-planes.md) gives affirmative coordinates and exclusion certificates for orders 16, 17 and 19. Order sixteen is complete with 65 sizes. Order nineteen has minimum 199 and next size 206 in exactly four affine classes. At seventeen the spectrum is complete with 74 sizes. The minimum is 161, followed by 167 in exactly four affine classes. [Data and certificates](results) · [Reader for the larger orders](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/the-gap-after-199)
 
 For every field order at least 36, the [five-line theorem](five-rays.md) determines all eleven sizes in a band near the upper end. Its arithmetic distinctions include the presence of a square root of 5 and the existence of a four-element subfield. [General bounds for any number of moved lines](near-pencil.md) · [Explore the five rays](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/five-lines-away)
+
+The [six-line theorem](six-rays.md) determines the next complete band, valid from order 49 onwards. An irreducible cubic distinguishes two kinds of characteristic-three field. The [small even-order theorem](even-stability.md) gives the complete spectrum from the minimum through offset \(3q/2\) for every binary field of order at least 32, conditional only on existence of a type-four KM-arc in that plane. At 32 and 64 all fifteen listed sizes occur. The [moved-tangent classification](moved-tangent-orbits.md) counts a family of inequivalent odd-order point sets at all three of its sizes, including their semilinear classes.
 
 ## A second-smallest set
 
@@ -37,6 +39,7 @@ The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, 101 at 
 | 11 | 3 | 2 |
 | 13 | 3 | 3 |
 | 17 | 4 | 4 |
+| 19 | 4 | 4 |
 
 The split at eleven is visible in the coordinates. Two classes come from shifting the slope-one line of the standard arrangement by 6 or 7. The remaining class has intercepts `0,0,0,1,3,5,2,10,8,7,9,3`. The orbit of each has 1,597,200 presentations. At thirteen, offsets 1, 4 and 10 suffice, each with 4,429,152 presentations. The sum of the disjoint orbit sizes agrees with the corresponding row of the exhaustive census. The verifier also scans every affine line for alternative presentations. [Representatives and orbit sizes](results/switch-orbits.json) · [Classification program](switch_orbits.py)
 

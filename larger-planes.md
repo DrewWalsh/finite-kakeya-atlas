@@ -1,6 +1,6 @@
 # The planes of orders sixteen, seventeen and nineteen
 
-Choose one affine line of every direction. At order nineteen the smallest unions have **199** and **206** points, with six excluded sizes between. At order seventeen they have **161** and **167** points. There are exactly four affine equivalence classes of 167-point sets. At order sixteen **149** and **152** are both impossible. The full spectrum has 65 sizes. These are finite exhaustions with explicit positive examples.
+Choose one affine line of every direction. At order nineteen the smallest unions have **199** and **206** points, with six excluded sizes between. At order seventeen they have **161** and **167** points. There are exactly four affine equivalence classes at each of the second sizes, 167 and 206. At order sixteen **149** and **152** are both impossible. The full spectrum has 65 sizes. These are finite exhaustions with explicit positive examples.
 
 | Order | Witnessed sizes | Undecided |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ For each eligible arc size, the program first fixes its directions. Projective t
 
 [The search](ArcSpectrum.cs) fills the remaining marked directions with zero-cost lines first and then fills every unmarked direction. For each possible line it maintains the cost of choosing it next. Inserting a line raises this cost by one at each incidence with a previously occupied point. These costs never decrease. The sum of the minimum future costs is therefore a lower bound, even when the individual minima cannot all be attained. Additional maximum-arc searches discard any outside line that would extend the marked arc, enforce the matching limit, and discard a pair allowing the one-for-two exchange above. Their surviving counts can include additional candidates, which is harmless when certifying a zero. The ordinary marked-arc counts are exact for the normalized directions and intercepts.
 
-For the order-nineteen gap, a budget of 15 forces a marked arc of at least ten lines. There are 44 direction classes for ten lines. The search visits 2,798,173,151 nodes and finds only \(\delta=9\). The next size has \(\delta=16\), and a parabola with one moved line supplies it. At seventeen, the ordinary ten-line runs and the maximum-nine runs also account for every possibility at \(\delta=14\). The four one-line switches have offsets 2, 4, 9 and 13. Their disjoint orbits account for all 63,468 normalized completions counted with the designated ten-line subsets. Each of the four point sets contains exactly one full line of every direction. There are 90,556,416 distinct 167-point sets before quotienting by affine equivalence. [Orbit checker](large_orbits.py) · [Coordinates](results/larger-orbits.json)
+For the order-nineteen gap, a budget of 15 forces a marked arc of at least ten lines. There are 44 direction classes for ten lines. The search visits 2,798,173,151 nodes and finds only \(\delta=9\). The next size has \(\delta=16\), and a parabola with one moved line supplies it. At seventeen, the ordinary ten-line runs and the maximum-nine runs also account for every possibility at \(\delta=14\). The four one-line switches have offsets 2, 4, 9 and 13. Their disjoint orbits account for all 63,468 normalized completions counted with the designated ten-line subsets. Each of the four point sets contains exactly one full line of every direction. There are 90,556,416 distinct 167-point sets before quotienting by affine equivalence. At order nineteen the extended ten-line run accounts for every one of the 306,500 normalized marked completions at size 206. Offsets 2, 12, 13 and 14 account for them all. Their orbits have a combined 177,785,280 distinct point sets. [Orbit checker](large_orbits.py) · [Coordinates](results/larger-orbits.json)
 
 ## The large end
 
@@ -44,9 +44,9 @@ Fix the \(M\) concurrent lines through the origin and normalize the first noncen
 
 ## Reproducing a certificate
 
-Run `python verify_larger.py` to check every published witness, every direction-class list and every exclusion or undecided entry. Run `python large_orbits.py 17` to check the four affine classes. The corresponding `results/exclusions-*.json` files contain the search limits and all per-direction counts. These are not counts of every unmarked line presentation in a field.
+Run `python verify_larger.py` to check every published witness, every direction-class list and every exclusion or undecided entry. Run `python large_orbits.py 17 19` to check the four affine classes at each order. The corresponding `results/exclusions-*.json` files contain the search limits and all per-direction counts. These are not counts of every unmarked line presentation in a field.
 
-For the original order-nineteen lower-gap run, the following PowerShell commands regenerate the native counts. Use the current limit listed in the certificate when comparing an extended search. The final comparison expects every direction class for that run.
+For the original order-nineteen lower-gap run, the following PowerShell commands regenerate the native counts. An ordinary marked-arc run at a smaller limit can be compared to the prefix of a longer certificate. The final comparison expects every direction class for that run.
 
 ```powershell
 New-Item -ItemType Directory -Force .work | Out-Null
