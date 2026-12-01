@@ -20,9 +20,15 @@ Dover and Mellinger determined the possible sizes through order nine. Kyureghyan
 
 [Eleven starred sizes](starred.md) gives two constructions answering the fourth question at the end of the latter paper. [Four lines away](four-lines.md) gives a characteristic-three distinction near the upper end of the spectrum.
 
+## Beyond order thirteen
+
+The [larger-plane atlas](larger-planes.md) gives affirmative coordinates and exclusion certificates for orders 16, 17 and 19. Order nineteen has minimum 199 and next size 206. At seventeen the spectrum is complete with 74 sizes. The minimum is 161, followed by 167 in exactly four affine classes. [Data and certificates](results) · [Reader for the larger orders](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/the-gap-after-199)
+
+For every field order at least 36, the [five-line theorem](five-rays.md) determines all eleven sizes in a band near the upper end. Its arithmetic distinctions include the presence of a square root of 5 and the existence of a four-element subfield. [General bounds for any number of moved lines](near-pencil.md) · [Explore the five rays](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/five-lines-away)
+
 ## A second-smallest set
 
-The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, and 101 at thirteen. The following counts are up to invertible affine changes of coordinates. At each of the four orders, every representative contains exactly one complete line in each direction, so the classes also describe the underlying point sets.
+The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, 101 at thirteen, 167 at seventeen and 206 at nineteen. The following counts are up to invertible affine changes of coordinates. At each of these orders, every representative contains exactly one complete line in each direction, so the classes also describe the underlying point sets.
 
 | Order | Affine classes | Classes made by moving one tangent of the parabola |
 | --- | ---: | ---: |
@@ -30,10 +36,11 @@ The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, and 101
 | 9 | 5 | 2 |
 | 11 | 3 | 2 |
 | 13 | 3 | 3 |
+| 17 | 4 | 4 |
 
 The split at eleven is visible in the coordinates. Two classes come from shifting the slope-one line of the standard arrangement by 6 or 7. The remaining class has intercepts `0,0,0,1,3,5,2,10,8,7,9,3`. The orbit of each has 1,597,200 presentations. At thirteen, offsets 1, 4 and 10 suffice, each with 4,429,152 presentations. The sum of the disjoint orbit sizes agrees with the corresponding row of the exhaustive census. The verifier also scans every affine line for alternative presentations. [Representatives and orbit sizes](results/switch-orbits.json) · [Classification program](switch_orbits.py)
 
-In every odd field of order at least seven, the parabola switch constructs a set exactly $(q-5)/2$ points above the minimum. Whether that is always the second-smallest possible size remains a question beyond these enumerated orders. [The construction](starred.md#one-line-of-a-parabola) · [The odd-order classification question](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11)
+In every odd field of order at least seven, the parabola switch constructs a set exactly $(q-5)/2$ points above the minimum. The next-size equality holds through order nineteen. Whether it holds at every larger odd order remains open. [The construction](starred.md#one-line-of-a-parabola) · [The odd-order classification question](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11)
 
 ## Read a witness
 
@@ -65,4 +72,4 @@ Add-Type -Path ./KakeyaSpectrum.cs -CompilerOptions '/optimize+'
 python verify.py .work/direct11.json
 ```
 
-`KakeyaSpectrum.Count(13)` runs the direct method at order thirteen as well. The saved JSON files contain a concrete example for every size. Orbit representatives and witnesses may differ between implementations while the size-frequency columns agree.
+`KakeyaSpectrum.Count(13)` runs the direct method at order thirteen as well. The saved frequency histograms contain a concrete example for every attainable size at the corresponding order. Orbit representatives and witnesses may differ between implementations while the size-frequency columns agree.

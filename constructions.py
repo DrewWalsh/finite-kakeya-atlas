@@ -35,14 +35,43 @@ class Field:
                 return ((a % p) * (b % p) + square * (a // p) * (b // p)) % p + p * (
                     ((a % p) * (b // p) + (a // p) * (b % p)) % p)
         else:
-            if order < 2 or any(order % d == 0 for d in range(2, int(order ** 0.5) + 1)):
-                raise ValueError("Unsupported field order")
-
-            def add(a, b):
-                return (a + b) % order
-
-            def multiply(a, b):
-                return (a * b) % order
+            if order < 2:
+                raise ValueError("The order must be a prime power")
+            p = next((i for i in range(2,int(order**0.5)+1) if order%i == 0), order)
+            power, degree = p, 1
+            while power < order:
+                power *= p
+                degree += 1
+            if power != order:
+                raise ValueError("The order must be a prime power")
+            if degree == 1:
+                def add(a,b):
+                    return (a+b) % p
+                def multiply(a,b):
+                    return a*b % p
+            else:
+                from itertools import product
+                def remainder(poly, divisor):
+                    out = list(poly)
+                    for i in range(len(out)-1, len(divisor)-2, -1):
+                        lead=out[i]; start=i-len(divisor)+1
+                        for j,coeff in enumerate(divisor):
+                            out[start+j]=(out[start+j]-lead*coeff)%p
+                    return out[:len(divisor)-1]
+                divisors=[c+(1,) for n in range(1,degree//2+1)
+                          for c in product(range(p),repeat=n)]
+                polynomial=next(c+(1,) for c in product(range(p),repeat=degree) if c[0]
+                                and all(any(remainder(c+(1,),d)) for d in divisors))
+                weights=[p**i for i in range(degree)]
+                digits=[[v//w%p for w in weights] for v in range(order)]
+                def add(a,b):
+                    return sum(w*((x+y)%p) for w,x,y in zip(weights,digits[a],digits[b]))
+                def multiply(a,b):
+                    coeff=[0]*(2*degree-1)
+                    for i,x in enumerate(digits[a]):
+                        for j,y in enumerate(digits[b]):
+                            coeff[i+j]+=x*y
+                    return sum(w*(v%p) for w,v in zip(weights,remainder(coeff,polynomial)))
         self.add = [[add(a, b) for b in range(order)] for a in range(order)]
         self.mul = [[multiply(a, b) for b in range(order)] for a in range(order)]
         self.neg = [row.index(0) for row in self.add]
