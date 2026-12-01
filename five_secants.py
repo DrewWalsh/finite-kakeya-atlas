@@ -1,4 +1,4 @@
-"""Construct the KM-arc on five prescribed directions in a prime extension.
+"""Construct the KM-arc on five prescribed directions over a binary field.
 
 Field elements are coefficient bit masks, infinity is encoded as the order.
 The chosen modulus must be primitive with respect to its polynomial variable.

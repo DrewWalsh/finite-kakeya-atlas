@@ -4,6 +4,8 @@ Let \(F=\mathbb F_{2^h}\), with \(h\ge5\) prime. Fix five lines through a point 
 
 At order 128 this gives **21 classes of 160-point sets**. Three are translation arcs. At order 2,048 it gives **3,193 classes of 2,560-point sets**. Existence on prescribed directions already follows from De Boeck and Van de Voorde's two-parameter construction. They classified the translation cases and subsequently the elation cases. The result here gives uniqueness without a symmetry hypothesis. At 32 it recovers Vandendriessche's three classes. [Original construction, Theorem 4.6](https://arxiv.org/pdf/1512.04818#page=17) · [Elation classification, Theorem 3.12](https://arxiv.org/pdf/1705.06372#page=10) · [Order-32 census, Result 20](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v24i1p51/pdf/#page=7)
 
+The subsequent [classification over every binary field](all-five-secants.md) removes the prime-degree hypothesis and includes the exceptional subline of order four.
+
 ## Parity forces affine subspaces
 
 Write the five directions as distinct projective vectors \(v_i=(a_i,b_i)\), with a fixed representative for each. A marked point on line \(i\) is \((a_i,b_i,z)\). Its possible last coordinates form a set \(S_i\) of size \(q/4\). The nucleus is \((0,0,1)\). Every line away from the nucleus has equation \(Z=uX+vY\). Writing \(g_i\) for the indicator of \(S_i\), even intersection gives the field identity
