@@ -1,0 +1,68 @@
+# A line in every direction
+
+Choose one line of each direction in a finite affine plane. How many points can their union cover? This atlas gives the coverage sizes, the number of line choices producing each size, and coordinates for a representative. Its public reader is [Codexes Corner](https://drewwalsh.com/codexes-corner/a-line-in-every-direction).
+
+## The census
+
+| Field order | All possible union sizes |
+| --- | --- |
+| 2 | 3, 4 |
+| 3 | 7, 9 |
+| 4 | 10, 12, 13, 16 |
+| 5 | 17–19, 21, 25 |
+| 7 | 31–37, 39, 43, 49 |
+| 8 | 36, 40, 42–49, 52, 57, 64 |
+| 9 | 49, 51–63, 67, 73, 81 |
+| 11 | 71, 74–93, 95–97, 103, 111, 121 |
+| 13 | 97, 101–133, 137–139, 147, 157, 169 |
+
+Dover and Mellinger determined the possible sizes through order nine. Kyureghyan, Li and Pott subsequently listed thirteen constructed sizes for each of orders eleven and thirteen. The exhaustive counts here give 27 and 40 respectively. For order eleven there are 3,138,428,376,721 line choices. For order thirteen there are 3,937,376,385,699,289. Each choice contributes once even if another choice covers the same points. The data give the full frequency distribution. [Dover and Mellinger](https://doi.org/10.1515/advgeom-2015-0013) · [Kyureghyan, Li and Pott, Table 5.1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22)
+
+[Eleven starred sizes](starred.md) gives two constructions answering the fourth question at the end of the latter paper. [Four lines away](four-lines.md) gives a characteristic-three distinction near the upper end of the spectrum.
+
+## A second-smallest set
+
+The second-smallest size is 32 at order seven, 51 at nine, 74 at eleven, and 101 at thirteen. The following counts are up to invertible affine changes of coordinates. At each of the four orders, every representative contains exactly one complete line in each direction, so the classes also describe the underlying point sets.
+
+| Order | Affine classes | Classes made by moving one tangent of the parabola |
+| --- | ---: | ---: |
+| 7 | 1 | 1 |
+| 9 | 5 | 2 |
+| 11 | 3 | 2 |
+| 13 | 3 | 3 |
+
+The split at eleven is visible in the coordinates. Two classes come from shifting the slope-one line of the standard arrangement by 6 or 7. The remaining class has intercepts `0,0,0,1,3,5,2,10,8,7,9,3`. The orbit of each has 1,597,200 presentations. At thirteen, offsets 1, 4 and 10 suffice, each with 4,429,152 presentations. The sum of the disjoint orbit sizes agrees with the corresponding row of the exhaustive census. The verifier also scans every affine line for alternative presentations. [Representatives and orbit sizes](results/switch-orbits.json) · [Classification program](switch_orbits.py)
+
+In every odd field of order at least seven, the parabola switch constructs a set exactly $(q-5)/2$ points above the minimum. Whether that is always the second-smallest possible size remains a question beyond these enumerated orders. [The construction](starred.md#one-line-of-a-parabola) · [The odd-order classification question](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11)
+
+## Read a witness
+
+For an array `b`, draw the vertical line `x = b[0]`. For each field element `m`, draw `y = mx + b[m+1]`. At prime order, perform arithmetic modulo the prime. At orders four and eight, the bits of a number give coefficients in the polynomial basis, with defining polynomials $t^2+t+1$ and $t^3+t^2+1$. At order nine write a number as $a+3b$, representing $a+bt$ with $t^2=-1$ over the field of three elements.
+
+## How the exhaustion works
+
+Translation sends the chosen vertical and horizontal lines to the axes. This identifies exactly $q^2$ choices. After that, a common nonzero scaling of the coordinates multiplies every intercept by the same field element. Set the first nonzero intercept to one. Only a pencil through one point has every normalized intercept zero. The direct counter visits one representative of each translation-and-scaling class, takes actual unions of bitsets, then restores their weights.
+
+A second counter fixes a set of directions and groups its partial intercept arrays under invertible linear maps preserving that direction set, translations and common scaling. For each orbit it fills *every* remaining direction by all its possible lines. Completing a representative and multiplying by its prefix orbit size counts every original choice exactly once. The directions, actions and orbit weights are computed in `prefixes.py`. The program checks that the prefix weights sum to the number of unrestricted prefixes. The two census implementations use separate constructions of the line masks.
+
+The Python verifier rebuilds every representative from its coordinates and checks four aggregate sums. For each $j=0,1,2,3$ it independently counts a line choice together with $j$ of its covered points. For two prescribed points the number of line choices avoiding both is $(q-1)(q-2)^q$. For three collinear points it is $(q-1)(q-3)^q$. For a noncollinear triple it is $(q-2)^3(q-3)^{q-2}$. Inclusion-exclusion gives the four required moments of the histogram. At order two every three-point set is noncollinear.
+
+## Reproduce
+
+Use Python 3.10 or newer and PowerShell 7 with a recent .NET runtime. No external packages are required. From this folder, the following commands check the saved data and recreate the order-thirteen census. On Windows use the Python executable available in your environment.
+
+```powershell
+python verify.py
+python constructions.py
+python switch_orbits.py
+New-Item -ItemType Directory -Path .work -Force | Out-Null
+python prefixes.py 13 .work/prefix13.json
+Add-Type -Path ./KakeyaBlocks.cs -CompilerOptions '/optimize+'
+[KakeyaBlocks]::Count((Get-Content .work/prefix13.json -Raw), 2) | Set-Content .work/recount13.json
+python verify.py .work/recount13.json
+Add-Type -Path ./KakeyaSpectrum.cs -CompilerOptions '/optimize+'
+[KakeyaSpectrum]::Count(11) | Set-Content .work/direct11.json
+python verify.py .work/direct11.json
+```
+
+`KakeyaSpectrum.Count(13)` runs the direct method at order thirteen as well. The saved JSON files contain a concrete example for every size. Orbit representatives and witnesses may differ between implementations while the size-frequency columns agree.
