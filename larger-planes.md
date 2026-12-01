@@ -1,14 +1,14 @@
 # The planes of orders sixteen, seventeen and nineteen
 
-Choose one affine line of every direction. At order nineteen the smallest unions have **199** and **206** points, with six excluded sizes between. At order seventeen they have **161** and **167** points. There are exactly four affine equivalence classes of 167-point sets. At order sixteen **149** is impossible, between the attainable sizes 148 and 150. These are finite exhaustions with explicit positive examples.
+Choose one affine line of every direction. At order nineteen the smallest unions have **199** and **206** points, with six excluded sizes between. At order seventeen they have **161** and **167** points. There are exactly four affine equivalence classes of 167-point sets. At order sixteen **149** and **152** are both impossible. The full spectrum has 65 sizes. These are finite exhaustions with explicit positive examples.
 
 | Order | Witnessed sizes | Undecided |
 | --- | --- | --- |
-| 16 | 136, 144, 148, 150–151, 153–201, 204–208, 214, 216–217, 228, 241, 256 | 152 |
+| 16 | 136, 144, 148, 150–151, 153–201, 204–208, 214, 216–217, 228, 241, 256 | None |
 | 17 | 161, 167–169, 171–229, 233–237, 245–247, 259, 273, 289 | None |
 | 19 | 199, 206–209, 211–291, 297–301, 311–313, 327, 343, 361 | 210 |
 
-Order seventeen is complete with 74 attainable sizes. For \(170\) points a largest arc would have size at least eight. The ordinary ten-line search and maximum-arc searches at nine and eight all return zero. Every integer outside the witnessed and undecided columns is excluded. The larger orders record existence. Exact frequencies for all line choices are available through order thirteen. The [2021 comparison table](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22) lists constructions at these larger orders. The [2014 classification paper](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11) explicitly raises the problem of a gap above the odd-order minimum.
+At sixteen the nine-line search and the maximum-eight search rule out 152. The latter covered all eleven direction classes and visited 469,142,003 nodes. Order seventeen is complete with 74 attainable sizes. For \(170\) points a largest arc would have size at least eight. The ordinary ten-line search and maximum-arc searches at nine and eight all return zero. Every integer outside the witnessed and undecided columns is excluded. The larger orders record existence. Exact frequencies for all line choices are available through order thirteen. The [2021 comparison table](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22) lists constructions at these larger orders. The [2014 classification paper](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11) explicitly raises the problem of a gap above the odd-order minimum.
 
 ## The small end
 

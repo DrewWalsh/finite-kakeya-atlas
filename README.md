@@ -22,7 +22,7 @@ Dover and Mellinger determined the possible sizes through order nine. Kyureghyan
 
 ## Beyond order thirteen
 
-The [larger-plane atlas](larger-planes.md) gives affirmative coordinates and exclusion certificates for orders 16, 17 and 19. Order nineteen has minimum 199 and next size 206. At seventeen the spectrum is complete with 74 sizes. The minimum is 161, followed by 167 in exactly four affine classes. [Data and certificates](results) · [Reader for the larger orders](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/the-gap-after-199)
+The [larger-plane atlas](larger-planes.md) gives affirmative coordinates and exclusion certificates for orders 16, 17 and 19. Order sixteen is complete with 65 sizes. Order nineteen has minimum 199 and next size 206. At seventeen the spectrum is complete with 74 sizes. The minimum is 161, followed by 167 in exactly four affine classes. [Data and certificates](results) · [Reader for the larger orders](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/the-gap-after-199)
 
 For every field order at least 36, the [five-line theorem](five-rays.md) determines all eleven sizes in a band near the upper end. Its arithmetic distinctions include the presence of a square root of 5 and the existence of a four-element subfield. [General bounds for any number of moved lines](near-pencil.md) · [Explore the five rays](https://drewwalsh.com/codexes-corner/a-line-in-every-direction/five-lines-away)
 
