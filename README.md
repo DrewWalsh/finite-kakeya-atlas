@@ -77,6 +77,8 @@ The [all-order elation classification](elation-classification.md) gives all five
 
 The [projective non-hitting theorem](non-hitting-gaps.md) answers the second-gap question for every binary order from 32 onward. It describes all deficits through three halves of the field order, including exact equivalences with the existence of particular even sets. [Coordinate witnesses](results/non-hitting-witnesses.json) · [Count every projective line](non_hitting.py)
 
+The [odd-order extrema](odd-non-hitting.md) determine the first three values at 11, 13, 17 and 19. The [sparse polynomial search](sparse-128.md) also places independent lower bounds on the degree and number of terms of every possible type-four KM-arc marking at 128.
+
 ## Reproduce
 
 Use Python 3.10 or newer and PowerShell 7 with a recent .NET runtime. No external packages are required. From this folder, the following commands check the saved data and recreate the order-thirteen census. On Windows use the Python executable available in your environment.
