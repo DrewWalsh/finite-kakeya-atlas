@@ -50,6 +50,10 @@ def verify(row):
     else:
         # The host/certificate argument in odd-non-hitting.md proves the first gap.
         first_gap = set(range(maximum - (q - 3) // 2 + 1, maximum))
+    if q == 17:
+        from verify_deficit_nine import verify as verify_nine
+        assert verify_nine()
+        first_gap.add(maximum - 9)
     assert not found.intersection(first_gap)
     five_line_gaps = set()
     if q in (17, 19):
