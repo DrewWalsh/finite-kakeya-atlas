@@ -22,3 +22,5 @@ For a sharper bound, split every line's contribution to $d$ equally among its ma
 The coordinate file gives one set of $q+1$ homogeneous triples for every attained count. The verifier enumerates all projective lines, counts the missed ones, and tests each remaining proposed value and maximum line size against the inequalities. One less frequent example, at order 13, arose by adjoining five points to a nine-point arc from [Gábor Kéri’s catalogue](https://old.sztaki.hu/~keri/n-arcs/index.htm). Direct incidence counting finds 71 missed lines.
 
 The same file contains verified witnesses at 17 and 19. The remaining undecided counts are listed by order in the file and printed by the verifier. The order-16 entry is complete as well, using the [binary stability proof](projective-sixteen.md). Run **python projective_spectra.py** from this directory.
+
+The [five-direction clique check](five-direction-cliques.md) leaves only 125–127 undecided at seventeen and 158–161 at nineteen. All other candidates at the two orders have a witness or an exclusion.

@@ -51,7 +51,16 @@ def verify(row):
         # The host/certificate argument in odd-non-hitting.md proves the first gap.
         first_gap = set(range(maximum - (q - 3) // 2 + 1, maximum))
     assert not found.intersection(first_gap)
-    undecided = sorted(possible - found - first_gap)
+    five_line_gaps = set()
+    if q in (17, 19):
+        from projective_five import explore
+        proposed = (59,) if q == 17 else (67, 68, 69)
+        for value in proposed:
+            assert arithmetic_candidates(q, value) == [5]
+            records = explore(q, value)
+            assert not any(pencil["leaves"] for pencil in records["rows"])
+            five_line_gaps.add(value)
+    undecided = sorted(possible - found - first_gap - five_line_gaps)
     assert undecided == row["undecided"]
     print(f"Order {q}: {len(found)} coordinate witnesses; outstanding: {undecided}")
 
