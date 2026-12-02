@@ -33,3 +33,5 @@ At 23, a largest arc of at most sixteen requires \(\tau\ge8\) and \(d\le9\). The
 For the host check run **python odd_non_hitting.py .work/keri --fetch**. For the order-17 isolated check run **python isolated_triples.py 17 .work/isolated-17.json**, load **IsolatedTriples.cs** with PowerShell 7’s **Add-Type -Path IsolatedTriples.cs -CompilerOptions '/optimize+'**, and call **[IsolatedTriples]::Run('.work/isolated-17.json','.work/checked-17.json',5)**.
 
 The [complete spectra at orders 11 and 13](projective-spectra.md) supply coordinates for all 33 and 47 attainable counts.
+
+For arbitrary odd order, the [internal-nucleus bound](internal-nuclei.md) restricts any improvement over the first moved-conic example to at most four internal nuclei when the order is at least thirteen.

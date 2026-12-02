@@ -43,8 +43,13 @@ def verify(row):
         found.add(missed)
     possible = {v for v in range(maximum + 1) if arithmetic_candidates(q, v)}
     assert found <= possible
-    # The host/certificate argument in odd-non-hitting.md proves the first gap.
-    first_gap = set(range(maximum - (q - 3) // 2 + 1, maximum))
+    if q == 16:
+        # projective-sixteen.md classifies all changes through deficit eleven.
+        allowed = {0, 7, 8, 9, 10}
+        first_gap = {maximum - d for d in range(12) if d not in allowed}
+    else:
+        # The host/certificate argument in odd-non-hitting.md proves the first gap.
+        first_gap = set(range(maximum - (q - 3) // 2 + 1, maximum))
     assert not found.intersection(first_gap)
     undecided = sorted(possible - found - first_gap)
     assert undecided == row["undecided"]
