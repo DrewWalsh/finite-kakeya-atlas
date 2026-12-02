@@ -2,7 +2,7 @@ from odd_non_hitting import OddPlane
 from itertools import combinations
 from pathlib import Path
 import json
-def prepare(q, first_size):
+def prepare(q, first_size, second_size=3):
     g = OddPlane(q)
     f = g.f
     def representatives(k):
@@ -14,10 +14,10 @@ def prepare(q, first_size):
             remaining.difference_update(tuple(sorted(f.add[f.mul[a][x]][b] for x in row))
                                         for a in range(1,q) for b in range(q))
         return reps
-    triples = representatives(3)
-    first = triples if first_size == 3 else representatives(4)
+    first = representatives(first_size)
+    second = first if first_size == second_size else representatives(second_size)
     seeds = [[g.index[(0,1,a)] for a in t] + [g.index[(1,0,b)] for b in u]
-             for i,t in enumerate(first) for u in (triples[i:] if first_size == 3 else triples)]
+             for i,t in enumerate(first) for u in (second[i:] if first_size == second_size else second)]
     return dict(q=q, lines=g.lines, seeds=seeds)
 
 if __name__ == '__main__':
@@ -26,5 +26,6 @@ if __name__ == '__main__':
     ap.add_argument('q', type=int)
     ap.add_argument('output', type=Path)
     ap.add_argument('--first-size', type=int, choices=(3,4), default=3)
+    ap.add_argument('--second-size', type=int, choices=(3,4), default=3)
     args = ap.parse_args()
-    args.output.write_text(json.dumps(prepare(args.q,args.first_size),separators=(',',':')),encoding='utf-8')
+    args.output.write_text(json.dumps(prepare(args.q,args.first_size,args.second_size),separators=(',',':')),encoding='utf-8')
