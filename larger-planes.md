@@ -6,9 +6,9 @@ Choose one affine line of every direction. At order nineteen the smallest unions
 | --- | --- | --- |
 | 16 | 136, 144, 148, 150–151, 153–201, 204–208, 214, 216–217, 228, 241, 256 | None |
 | 17 | 161, 167–169, 171–229, 233–237, 245–247, 259, 273, 289 | None |
-| 19 | 199, 206–209, 211–291, 297–301, 311–313, 327, 343, 361 | 210 |
+| 19 | 199, 206–209, 211–291, 297–301, 311–313, 327, 343, 361 | None |
 
-At sixteen the nine-line search and the maximum-eight search rule out 152. The latter covered all eleven direction classes and visited 469,142,003 nodes. Order seventeen is complete with 74 attainable sizes. For \(170\) points a largest arc would have size at least eight. The ordinary ten-line search and maximum-arc searches at nine and eight all return zero. Every integer outside the witnessed and undecided columns is excluded. The larger orders record existence. Exact frequencies for all line choices are available through order thirteen. The [2021 comparison table](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22) lists constructions at these larger orders. The [2014 classification paper](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11) explicitly raises the problem of a gap above the odd-order minimum.
+At sixteen the nine-line search and the maximum-eight search rule out 152. The latter covered all eleven direction classes and visited 469,142,003 nodes. Order seventeen is complete with 74 attainable sizes. For \(170\) points a largest arc would have size at least eight. The ordinary ten-line search and maximum-arc searches at nine and eight all return zero. Order nineteen is complete with 97 attainable sizes. Its final missing count, 210, follows from a [sharp ten-line theorem on twenty vertices](twenty-vertex-bound.md). Every integer outside the witnessed column is excluded. The larger orders record existence. Exact frequencies for all line choices are available through order thirteen. The [2021 comparison table](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p46/pdf/#page=22) lists constructions at these larger orders. The [2014 classification paper](https://backoffice.biblio.ugent.be/download/4407005/4407006#page=11) explicitly raises the problem of a gap above the odd-order minimum.
 
 ## The small end
 

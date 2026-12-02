@@ -20,7 +20,9 @@ def totals(search):
 def possible_low(q, delta, searches):
     if delta < 0:
         return False
-    for k in range(2, q+2):
+    # The weighted twenty-vertex theorem guarantees ten lines in general position.
+    minimum = 10 if q == 19 and delta <= 20 else 2
+    for k in range(minimum, q+2):
         if 2*(q+1-k) - k//2 > delta:
             continue
         if any(
@@ -112,6 +114,8 @@ if __name__ == '__main__':
         q,kind,k,d = args.compare
         compare(int(q),kind,int(k),int(d),args.files)
     else:
+        from twenty_arc_bound import verify as verify_twenty_vertex_theorem
+        verify_twenty_vertex_theorem()
         for q in (16,17,19):
             n, undecided = verify(q)
             print(q, 'witnessed:', n, 'undecided:', undecided)
