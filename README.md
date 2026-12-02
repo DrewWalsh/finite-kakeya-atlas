@@ -73,6 +73,10 @@ The Python verifier rebuilds every representative from its coordinates and check
 
 The [all-order elation classification](elation-classification.md) gives all five nontrivial type-four classes, at orders 8, 16, 32 and 64. A single polynomial certificate and two finite exceptions exclude every larger order. [Coordinates](results/elation-small-classes.json) · [Independent proof check](verify_elation_classification.py)
 
+## Lines missed by an arbitrary point set
+
+The [projective non-hitting theorem](non-hitting-gaps.md) answers the second-gap question for every binary order from 32 onward. It describes all deficits through three halves of the field order, including exact equivalences with the existence of particular even sets. [Coordinate witnesses](results/non-hitting-witnesses.json) · [Count every projective line](non_hitting.py)
+
 ## Reproduce
 
 Use Python 3.10 or newer and PowerShell 7 with a recent .NET runtime. No external packages are required. From this folder, the following commands check the saved data and recreate the order-thirteen census. On Windows use the Python executable available in your environment.
