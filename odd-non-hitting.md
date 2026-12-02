@@ -31,3 +31,5 @@ Let \(\tau\) be the least number of deletions which leave an arc. If \(d-\tau\le
 At 23, a largest arc of at most sixteen requires \(\tau\ge8\) and \(d\le9\). There must be at least five isolated triples: in the tight disjoint case there are eight; with a four-line there are six; with nine triples there must be at least three intersections to fit 24 points, leaving five or six isolated triples. At 25 and 27, the same counting with 26 or 28 points forces a four-line and respectively seven or eight disjoint triples. These conditions make the remaining finite checks independent of the much larger complete-arc catalogues at the next smaller size.
 
 For the host check run **python odd_non_hitting.py .work/keri --fetch**. For the order-17 isolated check run **python isolated_triples.py 17 .work/isolated-17.json**, load **IsolatedTriples.cs** with PowerShell 7’s **Add-Type -Path IsolatedTriples.cs -CompilerOptions '/optimize+'**, and call **[IsolatedTriples]::Run('.work/isolated-17.json','.work/checked-17.json',5)**.
+
+The [complete spectra at orders 11 and 13](projective-spectra.md) supply coordinates for all 33 and 47 attainable counts.
